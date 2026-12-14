@@ -1,0 +1,378 @@
+name: Subir sitio
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar la web y guardarla en el repositorio
+        run: |
+          set -e
+          B="https://c335a7a9-e630-48f0-899e-ba30d6aa9312.frame.claudeusercontent.com/_f/1797262994-ae2d"
+          cat > otros.txt <<'EOF'
+          favicon.ico
+          fonts/Fustat-VariableFont_wght.woff2
+          fonts/RobotoMono-VariableFont_wght.woff2
+          img/convocatoria.jpg
+          img/cursor.png
+          img/cursor@2x.png
+          img/enc-art.jpg
+          img/enc-enc.jpg
+          img/enc-esp.jpg
+          img/enc-gra.jpg
+          img/enc-jap.jpg
+          img/ev/abre-al-margen-taller-de-encuadernacion.jpg
+          img/ev/diagonal-grafica.jpg
+          img/ev/feria-de-arte-impreso-2026.jpg
+          img/ev/feria-de-fotografia.jpg
+          img/ev/feria-del-libro-punk-y-derivados.jpg
+          img/ev/feria-del-libro-raro.jpg
+          img/ev/feria-lenta.jpg
+          img/ev/feria-migra.jpg
+          img/ev/feria-odd.jpg
+          img/ev/feria-pegajosa.jpg
+          img/ev/feria-tita.jpg
+          img/ev/festival-etcetera.jpg
+          img/ev/festival-papelon.jpg
+          img/ev/freezer-festival.jpg
+          img/ev/garrafa-feria-grafica.jpg
+          img/ev/ilustrazo-feria.jpg
+          img/ev/juntas-feria.jpg
+          img/ev/presentacion-el-gran-cuaderno.jpg
+          img/ev/proyecto-piranha.jpg
+          img/ev/se-agrando-chacarita-sach.jpg
+          img/ev/sticker-fest.jpg
+          img/ev/taller-de-creacion-de-fanzines-y-diseno-editorial.jpg
+          img/ev/tremenda-feria.jpg
+          img/ev/workshop-calendario-analogico-2027.jpg
+          img/ev/workshop-intro-a-la-riso.jpg
+          img/fachada.jpg
+          img/fondo.jpg
+          img/franja.jpg
+          img/fz-bal.jpg
+          img/fz-ham.jpg
+          img/fz-mcg.jpg
+          img/fz-rob.jpg
+          img/fz-scr.jpg
+          img/fz-thumbs.jpg
+          img/fz-tod.jpg
+          img/fz-yel.jpg
+          img/g-apreton.png
+          img/g-caja.png
+          img/g-conejo.png
+          img/g-escritorio.png
+          img/g-globo.png
+          img/g-libros.png
+          img/g-vestibles.png
+          img/galeria.jpg
+          img/ic-apreton.png
+          img/ic-circulacion.png
+          img/ic-impresora.png
+          img/ic-impulsar.png
+          img/ic-lapiz.png
+          img/ic-libro.jpg
+          img/ic-mac.png
+          img/letras/A.png
+          img/letras/L.png
+          img/letras/M.png
+          img/letras/N.png
+          img/letras/R.png
+          img/letras/a.png
+          img/letras/barra.png
+          img/letras/e.png
+          img/letras/g.png
+          img/logo-mano.png
+          img/logo.png
+          img/lp/AL2.png
+          img/lp/M.png
+          img/lp/N.png
+          img/lp/R.png
+          img/lp/a.png
+          img/lp/barra.png
+          img/lp/e.png
+          img/lp/g.png
+          img/manif-conejo.png
+          img/manif-cuadro.png
+          img/manif-margenes.png
+          img/mat-cart.jpg
+          img/mat-kraft.jpg
+          img/mat-obra.jpg
+          img/mat-veg.jpg
+          img/mf/descargar.png
+          img/mf/hacer.png
+          img/mf/lapiz.png
+          img/mf/mac.png
+          img/mf/mesa.png
+          img/mf/notas.png
+          img/mf/titulo.png
+          img/mf/z.png
+          img/mf/z2.png
+          img/mg/fachada.jpg
+          img/mg/flecha.png
+          img/mg/gal.webp
+          img/mg/h-almargen.png
+          img/mg/h-poesias.png
+          img/mg/lp-AL-t.png
+          img/mg/lp-AL.png
+          img/mg/lp-M.png
+          img/mg/lp-N.png
+          img/mg/lp-R.png
+          img/mg/lp-a.png
+          img/mg/lp-barra.png
+          img/mg/lp-e.png
+          img/mg/lp-g.png
+          img/mg/ph-bg.jpg
+          img/mg/ph-hands.webp
+          img/mg/ph-proj.webp
+          img/mg/ph-table.webp
+          img/mg/ph-work.webp
+          img/mg/plano-poster.jpg
+          img/mg/plano.mp4
+          img/mg/revista-poster.jpg
+          img/mg/revista.mp4
+          img/mg/titulo-l1.png
+          img/mg/titulo-l2.png
+          img/mg/w-charlas.png
+          img/mg/w-circulacion.png
+          img/mg/w-creacion.png
+          img/mg/w-lecturas.png
+          img/mg/w-performances.png
+          img/mg/w-presentaciones.png
+          img/mg/w-talleres.png
+          img/mg/w-workshops.png
+          img/nav-alcance.png
+          img/nav-encuentro.png
+          img/nav-margen.png
+          img/nav-servicio.png
+          img/nav-subrayado.png
+          img/pl-cruz.png
+          img/pl-dip.png
+          img/pl-env.png
+          img/pl-ven.png
+          img/pl-zig.png
+          img/sis-inkjet.jpg
+          img/sis-laser.jpg
+          img/sis-letter.jpg
+          img/sis-offset.jpg
+          img/sis-riso.jpg
+          img/sis-seri.jpg
+          img/sis-xilo.jpg
+          img/zine.jpg
+          index.html
+          EOF
+          cat > fz.txt <<'EOF'
+          191.webp
+          21-x-32.webp
+          25-rayos.webp
+          antes-del-fuego-el-agua.webp
+          antologia-grafica-y-politica.webp
+          apariciones.webp
+          apertura-cierre.webp
+          arbol.webp
+          arena.webp
+          argentijns-restaurant.webp
+          aun-en-proceso.webp
+          aun-te-espero.webp
+          barquito-de-papel.webp
+          bestiario.webp
+          bloody-mary.webp
+          brujas-de-pelicula.webp
+          buen-estado-general.webp
+          buena-suerte.webp
+          cancionero-fantasia-sul-globar-world-music.webp
+          caravaggio.webp
+          carteles-curiosos.webp
+          celebramos-el-mirar.webp
+          checan-moche.webp
+          chicas-blancas-muy-blancas.webp
+          colcha-de-recetas.webp
+          coleccionistas.webp
+          como-delfos.webp
+          como-descansar-lo-indescansable.webp
+          como-prepararse-para-el-colapso-del-sistema-industrial-de-publicacion.webp
+          contra-los-poetas.webp
+          contra-ulises-carrion.webp
+          conversaciones-conmigo-misma.webp
+          cosas-rotas-duran-mas-que-el-olvido.webp
+          coso-de-viaje.webp
+          crecer-no-es-volverse-madre.webp
+          cualquier-cosa-estoy-en-el-bar.webp
+          dato-2.webp
+          dato-3.webp
+          dato.webp
+          de-comadres-y-pastoreos.webp
+          declaraciones-statements.webp
+          desandar.webp
+          desde-el-mar.webp
+          desobediencia-a-lo-imposible.webp
+          dia-tras-dia.webp
+          donde-sea-que-estemos.webp
+          ecdisis.webp
+          el-amor-que-rodea.webp
+          el-camino-del-rayo.webp
+          el-canto-de-la-tormenta-el-canto-de-la-golondrina.webp
+          el-caracter-destructivo.webp
+          el-cruce-de-los-tambores.webp
+          el-futuro-del-libro-esta-mas-alla-del-libro.webp
+          el-islote.webp
+          el-primer-retrato-argentino-de-san-martin.webp
+          el-rio-ya-no-esta-al-este.webp
+          en-este-pais-dios-cumple-anos.webp
+          en-los-jardines-de-un-lugar.webp
+          encuesta-nacional-de-folklore.webp
+          ensayo-y-error.webp
+          entendio-el-canto-del-pajaro.webp
+          epilepsia-i.webp
+          erosion.webp
+          escrituras-rumiantes.webp
+          espejo.webp
+          esquina-la-calandria.webp
+          expedicion-a-la-zona-cero.webp
+          extranas-vacaciones.webp
+          fabula-encinta.webp
+          fantomah.webp
+          fuga.webp
+          fundamental.webp
+          funes-el-disperso.webp
+          grandes-exitos.webp
+          hacelo-vos-mismo.webp
+          hacer-el-amor-en-abstracto.webp
+          hacia-un-modelo-editorial-autosustentable.webp
+          hammurabi.webp
+          heroes.webp
+          hilvanar-un-cuerpo.webp
+          hola-buenas-para-una-consulta.webp
+          how-to-be-a-proper-latin-american-artist.webp
+          imprimir-encuadernar.webp
+          intimo.webp
+          kawabata.webp
+          l-epee-au-dehors-la-frayeur-en-dedans.webp
+          la-autopista.webp
+          la-barbie-fanzine.webp
+          la-botanica-del-amor.webp
+          la-cultura-lo-inacabado.webp
+          la-desmaterializacion-del-arte.webp
+          la-editorial-como-proyecto-artistico.webp
+          la-musica-del-viento-y-los-insectos.webp
+          la-noche-la-sombra-y-las-almas.webp
+          la-publicacion-lofi.webp
+          la-respuesta-te-sorprendera.webp
+          la-so-the-story-goes.webp
+          la-tipografia-la-imprenta-el-libro.webp
+          la-tradicion-del-hombre-abstracto.webp
+          la-vida-de-la-forma-sobre-la-destruccion-de-los-museos.webp
+          las-simples-cosas.webp
+          leer-resenar.webp
+          lo-impermanente.webp
+          lo-mas-hermoso-es-el-silencio.webp
+          mandame-un-corazoncito.webp
+          manifiesto-de-las-colecciones-incompletas.webp
+          manos.webp
+          manual-de-uso-del-mimeografo.webp
+          many-fiestas.webp
+          mas-cervezas-que-certezas.webp
+          materialismo-maricon.webp
+          me-estoy-buscando-en-vos.webp
+          me-rindo-a-ti.webp
+          meine-liebe-jus.webp
+          metafisica-de-la-prehistoria-indoamericana.webp
+          microbios-esmeraldas.webp
+          mis-huesos.webp
+          monolitico.webp
+          morto-qui-parla.webp
+          mundos-personales-o-estrategias-culturales.webp
+          my-name-is-dolores-but-call-me-lolita.webp
+          nadie-se-salva-solx.webp
+          no-pensaba-encontrar-colores-aca.webp
+          no-quedes-encinta.webp
+          no-todo-esta-bajo-control.webp
+          nonverbal.webp
+          origen.webp
+          paisajes-imaginarios.webp
+          palabras-subrayadas.webp
+          para-empezar-la-hierba-dulce.webp
+          photodump.webp
+          pierre-jeanneret-chandigarh.webp
+          pilares.webp
+          pirata-2.webp
+          pirata.webp
+          poem-s-aka-some-more-sonnet-s.webp
+          prefiero-los-colores-que-mi-dolor-para-brillarte.webp
+          presto-atencion-a-mi-intuicion.webp
+          princesa-crush-dump.webp
+          print-or-die.webp
+          procura-ser-dichosa.webp
+          putos.webp
+          que-es-para-vos-un-fanzine.webp
+          que-no-vuelva-nunca-mas.webp
+          quien-dijo-que-las-tortas-no-saben-cocinar.webp
+          realidad-realidad-realidad-realidad.webp
+          reunion-arte-es-mi-palabra-favorita.webp
+          reunion-juan-pablo-por-ivonne.webp
+          roseti-dorrego-fraga-arenal.webp
+          sandro-de-america.webp
+          se-escriben-y-publican-demasiados-libros.webp
+          seguir-escribiendo-unos-textos-que-nadie-pide.webp
+          sobre-la-artesania-de-las-palabras.webp
+          te-amo.webp
+          teoria-del-desencanto.webp
+          terrenos-de-juego.webp
+          the-collected-questions-of-angela-davis.webp
+          the-others.webp
+          time.webp
+          tinta-y-rabia.webp
+          tocar-con-los-ojos.webp
+          todo-sigue-ahi.webp
+          todos-los-senderos-llevan-a-bariloche.webp
+          try-and-error-deluxe.webp
+          tu-no-eras-mas-hibrido-que-yo.webp
+          twin-peaks.webp
+          u-can-keep-my-teeth.webp
+          ulises-carrion-y-el-centro-in-out.webp
+          un-discurso-tipografico.webp
+          un-etnologo-en-center-parcs.webp
+          un-etnologo-en-disneylandia.webp
+          un-etnologo-en-la-baule.webp
+          un-libro-ilegible.webp
+          una-pelicula-que-se-esta-haciendo.webp
+          una-revolucion-con-sex-appeal.webp
+          viajar-en-linea-recta.webp
+          virgen.webp
+          while-i-sleep.webp
+          worterbuch.webp
+          zine-moria.webp
+          EOF
+          { cat otros.txt; sed 's#^#img/fz/#' fz.txt; sed 's#^#img/fzl/#' fz.txt; } > lista.txt
+          echo "archivos a bajar: $(wc -l < lista.txt)"
+          xargs -P 8 -I{} sh -c 'mkdir -p "$(dirname "{}")" && curl -fsS --retry 4 "'"$B"'/{}" -o "{}"' < lista.txt
+          rm -f otros.txt fz.txt lista.txt
+          python3 - <<'PY'
+          s = open('index.html', encoding='utf8').read()
+          a = s.find('<!-- frame-runtime -->')
+          b = s.find('<!-- /frame-runtime -->') + len('<!-- /frame-runtime -->')
+          assert a > 0 and b > a
+          open('index.html', 'w', encoding='utf8').write(s[:a] + s[b:])
+          PY
+          pip install -q pillow
+          python3 - <<'PY'
+          from PIL import Image
+          im = Image.open('img/logo-mano.png').convert('RGBA')
+          crop = im.crop((0, 78, 350, 365))
+          crop = crop.crop(crop.split()[3].point(lambda v: 255 if v > 40 else 0).getbbox())
+          S = 720
+          bg = Image.new('RGBA', (S, S), (116, 255, 3, 255))
+          k = S * 0.68 / max(crop.size)
+          c = crop.resize((int(crop.width * k), int(crop.height * k)), Image.LANCZOS)
+          bg.alpha_composite(c, ((S - c.width) // 2, (S - c.height) // 2))
+          bg.resize((180, 180), Image.LANCZOS).convert('RGB').save('apple-touch-icon.png')
+          PY
+          printf 'local/\n' > .gitignore
+          touch .nojekyll
+          echo "total de archivos: $(find . -type f -not -path './.git/*' | wc -l)"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Sitio Al Margen"
+          git push
