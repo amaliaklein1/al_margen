@@ -1,0 +1,26 @@
+name: Favicon blanco
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fav:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fondo blanco
+        run: |
+          pip install -q pillow
+          python3 - <<'PY'
+          from PIL import Image
+          im = Image.open('apple-touch-icon.png').convert('RGB')
+          g = im.getchannel('G')
+          ap = Image.merge('RGB', (g, g, g))
+          ap.save('apple-touch-icon.png')
+          ap.resize((256, 256), Image.LANCZOS).save('favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+          print(ap.getpixel((2, 2)), ap.size)
+          PY
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add apple-touch-icon.png favicon.ico
+          git commit -m "Favicon con fondo blanco"
+          git push
